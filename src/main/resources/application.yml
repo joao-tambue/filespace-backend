@@ -1,0 +1,51 @@
+spring:
+  application:
+    name: filespace
+  threads:
+    virtual:
+      enabled: true
+  datasource:
+    hikari:
+      maximum-pool-size: ${DB_POOL_SIZE:10}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate   # Flyway owns the schema
+  flyway:
+    enabled: true
+  servlet:
+    multipart:
+      max-file-size: ${MAX_UPLOAD_SIZE:1GB}
+      max-request-size: ${MAX_UPLOAD_SIZE:1GB}
+      file-size-threshold: 2MB   # larger uploads are buffered on disk, not in memory
+  data:
+    web:
+      pageable:
+        max-page-size: 100
+
+server:
+  tomcat:
+    max-swallow-size: -1   # so an oversized upload gets a clean 413 instead of a reset connection
+
+app:
+  auth:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000,http://localhost:5173}
+    jwt:
+      secret: ${JWT_SECRET}
+      access-token-ttl: ${JWT_ACCESS_TOKEN_TTL:15m}
+      refresh-token-ttl: ${JWT_REFRESH_TOKEN_TTL:7d}
+    cookie:
+      secure: ${COOKIE_SECURE:true}
+      same-site: ${COOKIE_SAME_SITE:Lax}
+      domain: ${COOKIE_DOMAIN:}
+  storage:
+    bucket: ${STORAGE_BUCKET:uploads}
+    endpoint: ${AWS_ENDPOINT_URL_S3}
+    region: ${AWS_REGION}
+    access-key-id: ${AWS_ACCESS_KEY_ID}
+    secret-access-key: ${AWS_SECRET_ACCESS_KEY}
+    download-url-ttl: ${DOWNLOAD_URL_TTL:15m}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html

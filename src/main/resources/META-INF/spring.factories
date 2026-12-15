@@ -1,0 +1,3 @@
+org.springframework.boot.EnvironmentPostProcessor=\
+com.filespace.config.DotenvEnvironmentPostProcessor,\
+com.filespace.config.NeonDatabaseEnvironmentPostProcessor
